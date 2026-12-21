@@ -1,40 +1,85 @@
 # REKHA 2.0
 
-REKHA is a financial coercion intelligence demo. A case combines payment intent, prior spending, message evidence, and recent simulated banking changes. Customer, Guardian, and analyst workspaces update over authenticated WebSockets. Every payment, bank event and hold in the jury scenario is simulated.
+**Spot signs of payment pressure before money moves.**
 
-## Run locally
+A scammer can impersonate an official, demand secrecy, and pressure someone into sending money. REKHA is a demo that brings those clues together with payment details and recent account activity so a customer can pause, verify the request, and involve someone they trust.
 
-From the repository root with Python 3.11+ and Node 22+:
+All banking activity, payments, and holds in this demo are simulated. Use the included samples instead of real financial records or personal messages.
 
-    python -m venv .venv
+## What you can try
 
-Activate the environment with .venv\Scripts\Activate.ps1 in PowerShell or source .venv/bin/activate in a Unix shell. Copy .env.example to .env if you want to override the defaults.
+| View | What it does |
+| --- | --- |
+| **REKHA Lens** | Scan a QR code or upload its image to see the destination and requested amount. |
+| **REKHA Sense** | Paste a suspicious message to see phrases flagged by rules for urgency, threats, secrecy, and payment demands. |
+| **Behaviour DNA** | Import a sample transaction CSV and see spending patterns calculated from the data. |
+| **Guardian** | Pair a second device to receive a live alert, acknowledge it, and send a recommendation. |
+| **Analyst** | Review the risk timeline and see how removing an event would change the score. |
 
-    python -m pip install -r backend/requirements.txt
-    npm --prefix frontend ci
-    npm --prefix frontend run build
-    python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+## Run it on your computer
 
-Open http://localhost:8000. The single-server setup serves both the UI and API. For frontend development, run npm --prefix frontend run dev alongside the API and open Vite on port 5173. Rebuild the UI before restarting the single-server setup.
+You`ll need **Git**, **Python 3.11 or newer**, and **Node.js 22 or newer**. The local demo uses SQLite and requires no API keys.
 
-## Reproduce and verify
+~~~sh
+git clone https://github.com/Dhruv-Bhargava/rekha.git
+cd rekha
+python -m venv .venv
+~~~
 
-    python -m pytest backend/tests -q
-    python -m evaluation.evaluate --seed 42 --count 400
-    npm --prefix frontend test
-    npm --prefix frontend exec -- playwright install chromium
-    npm --prefix frontend run test:e2e
+Activate the Python environment using the command for your shell.
 
-Build the frontend before running Playwright. Its test server uses an isolated database and separate customer/analyst and mobile Guardian browser contexts. Set REKHA_BROWSER_CHANNEL=msedge to use installed Edge instead of bundled Chromium.
+~~~powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+~~~
 
-The evaluation runner writes evaluation/results/results.json. The artifact includes dataset counts, candidate thresholds, code digest, selected thresholds, held-out results, and limitations. Timings vary between runs.
+~~~sh
+# macOS or Linux
+source .venv/bin/activate
+~~~
 
-## Implementation phases
+If your system calls the Python command `python3`, use it to create the environment. Then install, build, and run from the repository root.
 
-1. Establish session isolation and event persistence. Verify that the timeline reaches 85 and reruns to 55 without the safety change.
-2. Add local QR decoding, offline message rules, CSV preview/import, and behaviour scoring. Exchange scoped live updates, Guardian acknowledgements, and analyst decisions.
-3. Connect the workspaces and backend charts. Run the scripted and unseen-input jury flows.
-4. Generate a validation/test comparison from seeded scenarios. Verify the integrated workflow and document deployment boundaries.
+~~~sh
+python -m pip install -r backend/requirements.txt
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+~~~
 
-See [PRD](PRD.md), [API](docs/api.md), [demo runbook](docs/demo-runbook.md), and [limitations](docs/limitations.md).
+Open [http://localhost:8000](http://localhost:8000). If port 8000 is busy, choose another port and update the URL. For the two-phone demo, follow the [HTTPS setup in the demo runbook](docs/demo-runbook.md#temporary-https-rehearsal).
 
+## Try the jury walkthrough
+
+1. Open **Start protection → REKHA Lens**. Upload the [sample QR image](rekha-camera-test.png) and select **Analyse destination**. The destination should be `jury.merchant@test` and the amount should be ₹431.25.
+2. Open **Guardian**, create an invitation, and accept it in a separate browser profile or on a second device. Leave the Guardian view open.
+3. In **Jury console → Digital arrest**, start the scenario and advance through four events. The score reaches **85/100** before the simulated transfer. In the Guardian view, acknowledge the alert and choose **Verify**.
+4. Switch to **Analyst view**, open the Digital arrest case, select **Remove** beside **Safety disabled**, and recompute. The what-if score is **55/100**. The original case still shows 85/100.
+
+The score reflects the demo`s configured rules and weights. It is not a probability that a payment is fraudulent.
+
+## How it works
+
+The React frontend sends QR, message, and CSV inputs to FastAPI. The backend stores session data in SQLite and combines payment signals, spending history, message evidence, and the simulated account timeline. WebSockets carry updates between the customer, Guardian, and analyst views.
+
+| Path | What you`ll find |
+| --- | --- |
+| `backend/` | FastAPI routes, risk scoring, SQLite storage, and backend tests |
+| `frontend/` | React workspaces, QR scanning, and browser tests |
+| `evaluation/` | Seeded scenario generator, evaluation runner, and saved results |
+| `docs/` | API reference, demo walkthrough, and limitations |
+
+## Test and contribute
+
+~~~sh
+python -m pytest backend/tests -q
+npm --prefix frontend test
+npm --prefix frontend exec -- playwright install chromium
+npm --prefix frontend run test:e2e
+~~~
+
+Build the frontend before running Playwright. The browser test starts an isolated server and exercises QR decoding, live Guardian updates, and the analyst comparison.
+
+To reproduce the [reported results](evaluation/results/results.json), run `python -m evaluation.evaluate --seed 42 --count 400`. The runner uses synthetic timelines and reports held-out results. Those results do not measure performance on real fraud.
+
+For frontend development, start the API on port 8000, then run `npm --prefix frontend run dev` in a second terminal and open [http://localhost:5173](http://localhost:5173). See the [API reference](docs/api.md), [product requirements](PRD.md), and [known limitations](docs/limitations.md) before extending the system.
