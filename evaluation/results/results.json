@@ -1,0 +1,291 @@
+{
+  "seed": 42,
+  "engine_version": "2.0-experimental",
+  "code_digest": "9d403001200d47d22a38cd5e86231121d9296d333427e84ab32e47ec945da641",
+  "variants": {
+    "A · Amount and frequency": {
+      "threshold": 15,
+      "matrix": [
+        32,
+        43,
+        18,
+        27
+      ],
+      "precision": 0.38571428571428573,
+      "recall": 0.6,
+      "f1": 0.46956521739130436,
+      "false_positive_rate": 0.5733333333333334,
+      "pr_auc": 0.38142857142857145,
+      "p50_ms": 0.7266999964485876,
+      "p95_ms": 1.1063349993492007,
+      "lead_hours": [],
+      "detected_before_payment": 0.0,
+      "missed": 18,
+      "subgroup_false_alerts": {
+        "ordinary": {
+          "alerts": 0,
+          "count": 15
+        },
+        "wedding": {
+          "alerts": 13,
+          "count": 15
+        },
+        "property": {
+          "alerts": 15,
+          "count": 15
+        },
+        "emergency": {
+          "alerts": 15,
+          "count": 15
+        },
+        "benign_security": {
+          "alerts": 0,
+          "count": 15
+        }
+      }
+    },
+    "B · Recipient and profile": {
+      "threshold": 15,
+      "matrix": [
+        32,
+        43,
+        5,
+        40
+      ],
+      "precision": 0.4819277108433735,
+      "recall": 0.8888888888888888,
+      "f1": 0.625,
+      "false_positive_rate": 0.5733333333333334,
+      "pr_auc": 0.6388635215054295,
+      "p50_ms": 0.7266999964485876,
+      "p95_ms": 1.1063349993492007,
+      "lead_hours": [],
+      "detected_before_payment": 0.0,
+      "missed": 5,
+      "subgroup_false_alerts": {
+        "ordinary": {
+          "alerts": 0,
+          "count": 15
+        },
+        "wedding": {
+          "alerts": 13,
+          "count": 15
+        },
+        "property": {
+          "alerts": 15,
+          "count": 15
+        },
+        "emergency": {
+          "alerts": 15,
+          "count": 15
+        },
+        "benign_security": {
+          "alerts": 0,
+          "count": 15
+        }
+      }
+    },
+    "C · Timeline and context": {
+      "threshold": 20,
+      "matrix": [
+        34,
+        41,
+        4,
+        41
+      ],
+      "precision": 0.5,
+      "recall": 0.9111111111111111,
+      "f1": 0.6456692913385826,
+      "false_positive_rate": 0.5466666666666666,
+      "pr_auc": 0.6434986719111389,
+      "p50_ms": 0.7266999964485876,
+      "p95_ms": 1.1063349993492007,
+      "lead_hours": [
+        7.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        25.0,
+        25.0,
+        25.0,
+        25.0,
+        25.0,
+        25.0,
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "detected_before_payment": 0.6222222222222222,
+      "missed": 4,
+      "subgroup_false_alerts": {
+        "ordinary": {
+          "alerts": 0,
+          "count": 15
+        },
+        "wedding": {
+          "alerts": 6,
+          "count": 15
+        },
+        "property": {
+          "alerts": 10,
+          "count": 15
+        },
+        "emergency": {
+          "alerts": 10,
+          "count": 15
+        },
+        "benign_security": {
+          "alerts": 15,
+          "count": 15
+        }
+      }
+    }
+  },
+  "matched_v0_baseline": {
+    "threshold": 20,
+    "matrix": [
+      34,
+      41,
+      4,
+      41
+    ],
+    "precision": 0.5,
+    "recall": 0.9111111111111111,
+    "f1": 0.6456692913385826,
+    "false_positive_rate": 0.5466666666666666,
+    "pr_auc": 0.6219480520140835,
+    "p50_ms": 0.7266999964485876,
+    "p95_ms": 1.1063349993492007,
+    "lead_hours": [
+      7.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0
+    ],
+    "detected_before_payment": 0.6222222222222222,
+    "missed": 4,
+    "subgroup_false_alerts": {
+      "ordinary": {
+        "alerts": 0,
+        "count": 15
+      },
+      "wedding": {
+        "alerts": 6,
+        "count": 15
+      },
+      "property": {
+        "alerts": 10,
+        "count": 15
+      },
+      "emergency": {
+        "alerts": 10,
+        "count": 15
+      },
+      "benign_security": {
+        "alerts": 15,
+        "count": 15
+      }
+    }
+  },
+  "manifest": {
+    "validation": 280,
+    "test": 120,
+    "total": 400
+  },
+  "scenario_counts": {
+    "validation": {
+      "ordinary": 35,
+      "wedding": 35,
+      "property": 35,
+      "emergency": 35,
+      "recipient_report": 35,
+      "coercion": 35,
+      "incomplete_coercion": 35,
+      "benign_security": 35
+    },
+    "test": {
+      "ordinary": 15,
+      "wedding": 15,
+      "property": 15,
+      "emergency": 15,
+      "recipient_report": 15,
+      "coercion": 15,
+      "incomplete_coercion": 15,
+      "benign_security": 15
+    }
+  },
+  "config": {
+    "threshold_selection": "validation F1; ties prefer higher threshold",
+    "threshold_candidates": [
+      [
+        10,
+        15,
+        20,
+        30
+      ],
+      [
+        10,
+        15,
+        25,
+        30,
+        40,
+        45
+      ],
+      [
+        20,
+        30,
+        45,
+        60,
+        80
+      ]
+    ],
+    "observation": "after each distinct event time",
+    "split": "disjoint synthetic users, chronological first 70% vs last 30%"
+  },
+  "limitations": [
+    "Synthetic data only. Results do not estimate real-world fraud detection.",
+    "Histories are below the default Isolation Forest training minimum.",
+    "Latency measures the shared scoring pipeline for all variants and varies by host.",
+    "Validation thresholds are for this comparison. The live product uses PRD bands.",
+    "Subgroup counts are small. Average precision summarises the precision–recall curve."
+  ]
+}
